@@ -27,6 +27,11 @@ jobs:
     - name: Publish Docker Image
       run: docker push  ${{ github.repository }}:${{ steps.hash.outputs.short }}
 ```
+<img width="1333" height="318" alt="image" src="https://github.com/user-attachments/assets/1a4b6c01-65ef-4fa4-a5a5-d91eb737cc00" />
+<img width="1872" height="448" alt="image" src="https://github.com/user-attachments/assets/df90c851-2fb2-4a9d-96d5-44fd25122fb9" />
+<img width="1882" height="745" alt="image" src="https://github.com/user-attachments/assets/f5e5f97e-ce97-40d7-9a41-3dfd61eff8a6" />
+
+
 
 ## 2. Turn On Slack Notifications for Workflow
 ### 1. Inside Slack, Get The Endid App
