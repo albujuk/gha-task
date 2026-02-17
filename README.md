@@ -2,11 +2,13 @@
 
 ## 1. Build a Workflow that builds a container image and pushes it to a private Docker registry
 ### 1. Add credentials
-Store Docker username and password in the repository secrets and variables.
+- Store Docker username and password in the repository secrets and variables.
+- Store Slack channel ID and Slack bot token in the repository secrets.
+
 
 ### 2. Building the Workflow
 ```yaml
-name: Docker Image CI
+name: Test and Build
 
 on:
   workflow_dispatch:
@@ -27,7 +29,27 @@ on:
       - '**.md'
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post text to a Slack channel
+        uses: slackapi/slack-github-action@v2.1.1
+        with:
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload: |
+            channel: ${{ secrets.SLACK_CHANNEL_ID }}
+            text: "${{ github.workflow }} workflow Started."
+
+      - uses: actions/checkout@v4
+      - name: Install Deps
+        run: pip install -r requirements.txt
+      - name: Run App
+        run: fastapi run main.py &
+      - name: Test App
+        run: curl -LSfs http://127.0.0.1:8000/health
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -53,15 +75,20 @@ jobs:
         tags: |
          ${{ github.repository }}:${{ steps.tag.outputs.tag }}
          ${{ github.repository }}
+
+    - name: Post text to a Slack channel
+      uses: slackapi/slack-github-action@v2.1.1
+      with:
+        method: chat.postMessage
+        token: ${{ secrets.SLACK_BOT_TOKEN }}
+        payload: |
+          channel: ${{ secrets.SLACK_CHANNEL_ID }}
+          text: "${{ github.workflow }} Finished successfully."
 ```
-<img width="1333" height="318" alt="image" src="https://github.com/user-attachments/assets/1a4b6c01-65ef-4fa4-a5a5-d91eb737cc00" />
-<img width="1872" height="448" alt="image" src="https://github.com/user-attachments/assets/df90c851-2fb2-4a9d-96d5-44fd25122fb9" />
-<img width="1882" height="745" alt="image" src="https://github.com/user-attachments/assets/f5e5f97e-ce97-40d7-9a41-3dfd61eff8a6" />
-
-
 
 ## 2. Turn On Slack Notifications for Workflow
-### 1. Inside Slack, Get The Endid App
-### 2. Configure it with your GitHub account and the repository you want it to check
-### 3. Configure it with the channel you want to be notified on
-### 4. Start a workflow and test it
+I used the [Send data using a Slack API method and a secret token with required scopes](https://docs.slack.dev/tools/slack-github-action/sending-techniques/sending-data-slack-api-method) Method.
+<img width="1914" height="456" alt="image" src="https://github.com/user-attachments/assets/ed96dc3d-7921-4d8c-ab73-db3ae23899e3" />
+<img width="1545" height="658" alt="image" src="https://github.com/user-attachments/assets/a1250fef-dd87-471d-a33a-d37b9ebf431b" />
+<img width="1549" height="662" alt="image" src="https://github.com/user-attachments/assets/7f6902ed-385b-4d01-b83b-fae09e173ae0" />
+<img width="1344" height="134" alt="image" src="https://github.com/user-attachments/assets/b7f821e0-e6bd-4a31-a611-f89773a99edf" />
