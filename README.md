@@ -87,7 +87,9 @@ jobs:
 ```
 
 ## 2. Turn On Slack Notifications for Workflow
-I used the [Send data using a Slack API method and a secret token with required scopes](https://docs.slack.dev/tools/slack-github-action/sending-techniques/sending-data-slack-api-method) Method.
+I used the [Send data using a Slack API and a secret token with required scopes](https://docs.slack.dev/tools/slack-github-action/sending-techniques/sending-data-slack-api-method) Method.
+
+## 3. Pictures
 <img width="1914" height="456" alt="image" src="https://github.com/user-attachments/assets/ed96dc3d-7921-4d8c-ab73-db3ae23899e3" />
 <img width="1545" height="658" alt="image" src="https://github.com/user-attachments/assets/a1250fef-dd87-471d-a33a-d37b9ebf431b" />
 <img width="1549" height="662" alt="image" src="https://github.com/user-attachments/assets/7f6902ed-385b-4d01-b83b-fae09e173ae0" />
